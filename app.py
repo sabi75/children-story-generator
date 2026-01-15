@@ -322,7 +322,8 @@ Remember: Do NOT add explanations, notes, or commentary. Do NOT mention you are 
                 headers = {
                     "Authorization": f"Bearer {api_key}",
                     "HTTP-Referer": "https://github.com/boombook",
-                    "X-Title": "Children Story Generator"
+                    "X-Title": "Children Story Generator",
+                    "Content-Type": "application/json"
                 }
                 
                 payload = {
