@@ -122,9 +122,13 @@ st.divider()
 with st.sidebar:
     st.markdown("### ⚙️ Configuration")
     
+    # Try to get API key from Streamlit secrets first, then ask user
+    default_api_key = st.secrets.get("OPENROUTER_API_KEY", "")
+    
     api_key = st.text_input(
         "🔑 OpenRouter API Key",
         type="password",
+        value=default_api_key,
         help="Get your API key from https://openrouter.ai/keys",
         placeholder="sk-or-..."
     )
