@@ -123,7 +123,10 @@ with st.sidebar:
     st.markdown("### ⚙️ Configuration")
     
     # Try to get API key from Streamlit secrets first, then ask user
-    default_api_key = st.secrets.get("OPENROUTER_API_KEY", "")
+    try:
+        default_api_key = st.secrets.get("OPENROUTER_API_KEY", "")
+    except Exception:
+        default_api_key = ""
     
     api_key = st.text_input(
         "🔑 OpenRouter API Key",
